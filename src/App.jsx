@@ -4,7 +4,7 @@ import IntroSection from './components/IntroSection';
 import FileUpload from './components/FileUpload';
 import styles from './App.module.css';
 import ValidationFeedback from './components/ValidationFeedback.jsx';
-import { getFieldValue, findMissingValues, findMissingColumns, validateRows } from './utils/validationRules.js';
+import { findMissingColumns, validateRows } from './utils/validationRules.js';
 import Papa from 'papaparse';
 
 function App() {
@@ -45,7 +45,7 @@ function App() {
       skipEmptyLines: true,
       complete: (results) => {
         const records = results.data;
-        setParsedRows(records); 
+        setParsedRows(records);
 
         const missing = findMissingColumns(results.meta.fields ?? []);
         setMissingColumns(missing);

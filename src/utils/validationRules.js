@@ -41,13 +41,26 @@ export const findMissingValues = (parsedRecord) => {
 export const validateRows = (parsedRecords) => {
     const recordValidation = parsedRecords.map((record, index) => {
        const missingFields = findMissingValues(record);
+
+       const email = getFieldValue(record, "Email");
+       const hasEmail = !missingFields.includes("Email");
+       const hasInvalidEmail = hasEmail && !isValidEmail(email);
+
        const recordObject = {
             rowNumber: index + 2,
             record: record,
             missingFields: missingFields,
-            isValid: missingFields.length === 0,
+            isValid: missingFields.length === 0 && !hasInvalidEmail,
+            hasInvalidEmail,
        }
        return recordObject;
     });
     return recordValidation;
+}
+
+export const isValidEmail = (email) => {
+    const trimmedEmail = email.trim();
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const emailValidation = emailRegex.test(trimmedEmail);
+    return emailValidation;
 }
