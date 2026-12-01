@@ -3,8 +3,8 @@ import AppHeader from './components/AppHeader';
 import IntroSection from './components/IntroSection';
 import FileUpload from './components/FileUpload';
 import styles from './App.module.css';
-import { findMissingColumns } from './utils/validationRules.js';
 import ValidationFeedback from './components/ValidationFeedback.jsx';
+import { findMissingColumns, validateRows } from './utils/validationRules.js';
 import Papa from 'papaparse';
 
 function App() {
@@ -14,6 +14,7 @@ function App() {
   const [ parsedRows, setParsedRows ] = useState([]);
   const [ missingColumns, setMissingColumns ] = useState([]);
   const [ hasValidated, setHasValidated ] = useState(false);
+  const [ validatedRows, setValidatedRows ] = useState([]);
 
   const handleFileSelect = (file) => {
     if (!file) return;
@@ -43,12 +44,20 @@ function App() {
       header: true,
       skipEmptyLines: true,
       complete: (results) => {
-        console.log(results);
-        setParsedRows(results.data);
+        const records = results.data;
+        setParsedRows(records);
+
         const missing = findMissingColumns(results.meta.fields ?? []);
         setMissingColumns(missing);
+
+        if (missing.length === 0) {
+          const validation = validateRows(records);
+          setValidatedRows(validation);
+        } else {
+          setValidatedRows([]);
+        }
+
         setHasValidated(true);
-        console.log(missing);
       },
     });
   }
@@ -68,6 +77,7 @@ function App() {
         <ValidationFeedback
           missingColumns={missingColumns}
           recordCount={parsedRows.length}
+          validatedRows={validatedRows}
         />
       )}
     </>
