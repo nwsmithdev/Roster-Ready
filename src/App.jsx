@@ -39,14 +39,42 @@ function App() {
 
   const handleValidate = () => {
     if (!selectedFile) return;
+    setFileError('');
 
     Papa.parse(selectedFile, {
       header: true,
       skipEmptyLines: true,
+      error: () => {
+        setFileError("Unable to open this file. Please select it again and retry.");
+        setParsedRows([]);
+        setValidatedRows([]);
+        setMissingColumns([]);
+        setHasValidated(false);
+      },
       complete: (results) => {
         const records = results.data;
-        setParsedRows(records);
 
+        if (results.errors.length > 0) {
+          setFileError(
+            "Unable to read this file correctly. Please check for unmatched quotation marks or rows with extra or missing values, then try to validate again."
+          );
+          setParsedRows([]);
+          setValidatedRows([]);
+          setMissingColumns([]);
+          setHasValidated(false);
+          return;
+        }
+
+        if (records.length === 0) {
+          setFileError("This CSV contains no records. Add at least one row of data and try again.");
+          setParsedRows([]);
+          setValidatedRows([]);
+          setHasValidated(false);
+          setMissingColumns([]);
+          return;
+        }
+
+        setParsedRows(records);
         const missing = findMissingColumns(results.meta.fields ?? []);
         setMissingColumns(missing);
 
