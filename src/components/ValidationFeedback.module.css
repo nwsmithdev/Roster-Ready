@@ -1,0 +1,82 @@
+.validationSection {
+    width: 100%;
+    max-width: 750px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.validationContent {
+    background-color: var(--cards);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.5rem 0 1.5rem;
+    text-align: left;
+}
+
+.validationHeader {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    color: var(--primary);
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+.validationText {
+    color: var(--secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.validationSummary {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.errorList {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.errorItem {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--validation-error-light);
+    color: var(--validation-error);
+}
+
+.errorItem span {
+    display: block;
+}
+
+.summaryItem strong {
+    display: block;
+    font-size: 1.5rem;
+    margin-top: 0.25rem;
+    color: var(--primary);
+}
+
+/* tablet styling */
+@media screen and (min-width: 37.5rem) {
+    .validationSummary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .validationContent {
+        padding: 1.5rem;
+    }
+
+    .validationHeader {
+        font-size: 1.5rem;
+    }
+}
+
+/* desktop */
+@media screen and (min-width: 64rem) {
+    .validationContent {
+        padding: 2rem;
+    }
+}
