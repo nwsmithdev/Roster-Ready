@@ -2,7 +2,6 @@ import { useState } from 'react';
 import AppHeader from './components/AppHeader';
 import IntroSection from './components/IntroSection';
 import FileUpload from './components/FileUpload';
-import styles from './App.module.css';
 import ValidationFeedback from './components/ValidationFeedback.jsx';
 import { findMissingColumns, validateRows } from './utils/validationRules.js';
 import Papa from 'papaparse';

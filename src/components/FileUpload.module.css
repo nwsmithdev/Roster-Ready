@@ -26,8 +26,8 @@
 }
 
 .dropZone:focus-within .browseLabel {
-    outline: 3px solid var(--primary);
-    outline-offset: 3px;
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .uploadDrop,
@@ -75,6 +75,49 @@
 
 .selectedFile {
     font-weight: bold;
+}
+
+.validateRoster {
+    background-color: var(--primary-action);
+    color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.validateRoster:hover {
+    background-color: var(--primary-hover);
+}
+
+.removeFile {
+    background-color: transparent;
+    color: var(--secondary);
+    border: 1px solid var(--border);
+}
+
+.removeFile:hover {
+    background-color: var(--bg);
+}
+
+.validateRoster, 
+.removeFile {
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.validateRoster,
+.removeFile:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.uploadButtons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
 
 /* Tablet Media Query */

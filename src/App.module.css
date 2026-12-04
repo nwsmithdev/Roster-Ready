@@ -1,9 +1,0 @@
-#root {
-  min-height: 100vh;
-}
-
-.tempStatus {
-  text-align: center;
-  font-weight: bold;
-  color: var(--validation-success);
-}
